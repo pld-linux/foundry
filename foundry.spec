@@ -2,16 +2,17 @@
 #
 # Conditional build:
 %bcond_without	apidocs		# API documentation
+%bcond_without	sysprof		# sysprof profiling
 #
 Summary:	Framework for Developer Tooling
 Summary(pl.UTF-8):	Szkielet narzędzi programistycznych
 Name:		foundry
-Version:	1.1.1
+Version:	1.2.0
 Release:	1
 License:	LGPL v2.1+
 Group:		Libraries
-Source0:	https://download.gnome.org/sources/foundry/1.1/%{name}-%{version}.tar.xz
-# Source0-md5:	75ff5a9b145c7f51e1068e3d2a61ba60
+Source0:	https://download.gnome.org/sources/foundry/1.2/%{name}-%{version}.tar.xz
+# Source0-md5:	e524648700b1db62a522a18e4d52665c
 URL:		https://gitlab.gnome.org/GNOME/foundry
 BuildRequires:	cmark-devel >= 0.29.0
 BuildRequires:	editorconfig-devel
@@ -24,7 +25,7 @@ BuildRequires:	gom-devel >= 0.5.0
 BuildRequires:	gtk-webkit6-devel
 BuildRequires:	gtk4-devel >= 4.20
 BuildRequires:	gtksourceview5-devel >= 5.18
-BuildRequires:	json-glib-devel >= 1.0
+BuildRequires:	json-glib-devel >= 1.8
 BuildRequires:	libadwaita-devel >= 1.7
 BuildRequires:	libdex-devel >= 1.1
 BuildRequires:	libgit2-devel >= 1.6
@@ -40,19 +41,19 @@ BuildRequires:	ninja >= 1.5
 BuildRequires:	pkgconfig
 BuildRequires:	rpm-build >= 4.6
 BuildRequires:	rpmbuild(macros) >= 2.042
-BuildRequires:	sysprof-devel >= 3.38
+%{?with_sysprof:BuildRequires:	sysprof-devel >= 3.38}
 BuildRequires:	tar >= 1:1.22
-BuildRequires:	template-glib-devel >= 1.0
+BuildRequires:	template-glib-devel >= 3.37.0
 BuildRequires:	vte-gtk4-devel >= 0.80
 BuildRequires:	xz
 BuildRequires:	yaml-devel >= 0.1
 Requires(post,postun):	/sbin/ldconfig
-Requires:	glib2 >= 1:2.82
-Requires:	gom >= 0.5.0
-Requires:	json-glib >= 1.0
-Requires:	libdex >= 1.1
-Requires:	libgit2 >= 1.6
-Requires:	sysprof-libs >= 3.38
+Requires:	glib2%{?_isa} >= 1:2.82
+Requires:	gom%{?_isa} >= 0.5.0
+Requires:	json-glib%{?_isa} >= 1.8
+Requires:	libdex%{?_isa} >= 1.1
+Requires:	libgit2%{?_isa} >= 1.6
+%{?with_sysprof:Requires:	sysprof-libs%{?_isa} >= 3.38}
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -69,22 +70,22 @@ wiele automatycznych funkcji IDE z poziomu linii poleceń.
 Summary:	Header files for Foundry library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki Foundry
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	editorconfig-devel
-Requires:	flatpak-devel
-Requires:	glib2-devel >= 1:2.82
-Requires:	gom-devel >= 0.5.0
-Requires:	json-glib-devel >= 1.0
-Requires:	libdex-devel >= 1.1
-Requires:	libgit2-devel >= 1.6
-Requires:	libpeas2-devel >= 2.0
-Requires:	libsecret-devel
-Requires:	libsoup3-devel >= 3.0
-Requires:	libssh2-devel
-Requires:	libxml2-devel >= 2.0
-Requires:	sysprof-devel >= 3.38
-Requires:	template-glib-devel >= 1.0
-Requires:	yaml-devel >= 0.1
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	editorconfig-devel%{?_isa}
+Requires:	flatpak-devel%{?_isa}
+Requires:	glib2-devel%{?_isa} >= 1:2.82
+Requires:	gom-devel%{?_isa} >= 0.5.0
+Requires:	json-glib-devel%{?_isa} >= 1.8
+Requires:	libdex-devel%{?_isa} >= 1.1
+Requires:	libgit2-devel%{?_isa} >= 1.6
+Requires:	libpeas2-devel%{?_isa} >= 2.0
+Requires:	libsecret-devel%{?_isa}
+Requires:	libsoup3-devel%{?_isa} >= 3.0
+Requires:	libssh2-devel%{?_isa}
+Requires:	libxml2-devel%{?_isa} >= 2.0
+%{?with_sysprof:Requires:	sysprof-devel%{?_isa} >= 3.38}
+Requires:	template-glib-devel%{?_isa} >= 3.37.0
+Requires:	yaml-devel%{?_isa} >= 0.1
 
 %description devel
 Header files for Foundry library.
@@ -109,11 +110,11 @@ Summary:	Integrate libfoundry into GTK applications
 Summary(pl.UTF-8):	Integracja libfoundry w aplikacjach GTK
 Group:		X11/Libraries
 Requires:	%{name}%{?_isa} = %{version}-%{release}
-Requires:	cmark-lib >= 0.29.0
-Requires:	gtk4 >= 4.20
-Requires:	gtksourceview5 >= 5.18
-Requires:	libspelling >= 0.4
-Requires:	vte-gtk4 >= 0.80
+Requires:	cmark-lib%{?_isa} >= 0.29.0
+Requires:	gtk4%{?_isa} >= 4.20
+Requires:	gtksourceview5%{?_isa} >= 5.18
+Requires:	libspelling%{?_isa} >= 0.4
+Requires:	vte-gtk4%{?_isa} >= 0.80
 
 %description gtk
 Integrate libfoundry into GTK applications.
@@ -127,12 +128,12 @@ Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki Foundry GTK
 Group:		X11/Development/Libraries
 Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 Requires:	%{name}-gtk%{?_isa} = %{version}-%{release}
-Requires:	cmark-devel >= 0.29.0
-Requires:	gtk-webkit6-devel
-Requires:	gtk4-devel >= 4.20
-Requires:	gtksourceview5-devel >= 5.18
-Requires:	libspelling-devel >= 0.4
-Requires:	vte-gtk4-devel >= 0.80
+Requires:	cmark-devel%{?_isa} >= 0.29.0
+Requires:	gtk-webkit6-devel%{?_isa}
+Requires:	gtk4-devel%{?_isa} >= 4.20
+Requires:	gtksourceview5-devel%{?_isa} >= 5.18
+Requires:	libspelling-devel%{?_isa} >= 0.4
+Requires:	vte-gtk4-devel%{?_isa} >= 0.80
 
 %description gtk-devel
 Header files for Foundry GTK library.
@@ -156,8 +157,8 @@ Summary:	Integrate libfoundry into GNOME applications
 Summary(pl.UTF-8):	Integracja libfoundry w aplikacjach GNOME
 Group:		X11/Libraries
 Requires:	%{name}-gtk%{?_isa} = %{version}-%{release}
-Requires:	libadwaita >= 1.7
-Requires:	libpanel >= 1.8
+Requires:	libadwaita%{?_isa} >= 1.7
+Requires:	libpanel%{?_isa} >= 1.8
 
 %description adw
 Integrate libfoundry into GNOME applications.
@@ -171,8 +172,8 @@ Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki Foundry Adw
 Group:		X11/Development/Libraries
 Requires:	%{name}-adw%{?_isa} = %{version}-%{release}
 Requires:	%{name}-gtk-devel%{?_isa} = %{version}-%{release}
-Requires:	libadwaita-devel >= 1.7
-Requires:	libpanel-devel >= 1.8
+Requires:	libadwaita-devel%{?_isa} >= 1.7
+Requires:	libpanel-devel%{?_isa} >= 1.8
 
 %description adw-devel
 Header files for Foundry Adw library.
@@ -199,10 +200,8 @@ Dokumentacja API biblioteki Foundry Adw.
 # --default-library=both is not supported, foundry (as of 1.2.0) uses static libs internally
 %meson \
 	--default-library=shared \
-	%{?with_apidocs:-Ddocs=true}
-
-# TODO in 1.2.0
-#	-Dsysprof=%{__enabled_disabled sysprof}
+	%{?with_apidocs:-Ddocs=true} \
+	-Dsysprof=%{__enabled_disabled sysprof}
 
 %meson_build
 
@@ -245,6 +244,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/foundry
 %{_datadir}/glib-2.0/schemas/org.gnome.foundry.gschema.xml
 %{_datadir}/glib-2.0/schemas/org.gnome.foundry.build.gschema.xml
+%{_datadir}/glib-2.0/schemas/org.gnome.foundry.ci.gschema.xml
 %{_datadir}/glib-2.0/schemas/org.gnome.foundry.ctags.gschema.xml
 %{_datadir}/glib-2.0/schemas/org.gnome.foundry.distcc.gschema.xml
 %{_datadir}/glib-2.0/schemas/org.gnome.foundry.flatpak.gschema.xml
